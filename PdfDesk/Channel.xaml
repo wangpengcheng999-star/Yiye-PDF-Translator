@@ -1,0 +1,37 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="528" SizeToContent="Height" ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        Title="在线通道" Background="#F5F7F9" FontFamily="Microsoft YaHei UI" FontSize="14" Foreground="#172D40"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <StackPanel Margin="24,19,24,22">
+    <TextBlock FontSize="20" FontWeight="Bold" Text="选择在线通道"/>
+    <TextBlock Margin="0,6,0,16" FontSize="12" Foreground="#526879" Text="只使用选中的通道。遇到限流会等待重试，不会自动转为本机翻译。"/>
+    <RadioButton x:Name="Shared" GroupName="Service" IsChecked="True" Margin="0,0,0,9">
+      <StackPanel>
+        <TextBlock Text="PDF2ZH 共享" FontWeight="SemiBold"/>
+        <TextBlock Margin="0,5,0,0" FontSize="12" Foreground="#536C7A" TextWrapping="Wrap" Text="无需密钥，共用免费额度。用量高峰期易限流，失败率高，不建议使用。"/>
+      </StackPanel>
+    </RadioButton>
+    <RadioButton x:Name="Personal" GroupName="Service">
+      <StackPanel>
+        <TextBlock Text="硅基流动 · 个人直连" FontWeight="SemiBold"/>
+        <TextBlock Margin="0,5,0,0" FontSize="12" Foreground="#536C7A" Text="使用自己的账户额度，固定调用 Qwen2.5-7B-Instruct。"/>
+      </StackPanel>
+    </RadioButton>
+    <StackPanel Margin="2,15,2,0" x:Name="Credentials">
+      <Grid>
+        <TextBlock Text="个人 API Key" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        <Button x:Name="GetKey" HorizontalAlignment="Right" FontSize="12" Foreground="#07685B" Background="Transparent" BorderBrush="Transparent" Padding="0,3" Content="在硅基流动获取密钥 ↗"/>
+      </Grid>
+      <PasswordBox x:Name="Secret" PasswordChar="●" MaxLength="512" Margin="0,8,0,7" Height="36" Padding="8,5" BorderBrush="#C0D2D5" VerticalContentAlignment="Center"/>
+      <TextBlock x:Name="KeyHint" TextWrapping="Wrap" FontSize="12" Foreground="#556C7A" Margin="0,0,0,10"/>
+      <CheckBox x:Name="Remember" Content="在此 Windows 账户下记住密钥" FontSize="13"/>
+      <TextBlock Margin="0,9,0,0" Text="请在使用前核对模型价格。速度及限额由平台决定。" FontSize="12" Foreground="#556C7A"/>
+    </StackPanel>
+    <TextBlock x:Name="Validation" Margin="2,9,2,0" TextWrapping="Wrap" FontSize="12" Foreground="#AA4037" Visibility="Collapsed"/>
+    <Grid Margin="0,19,0,0">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Button Content="取消" IsCancel="True" MinWidth="105" Margin="0,0,10,0"/>
+      <Button x:Name="Accept" Grid.Column="1" IsDefault="True" Content="使用此通道" Foreground="White" Background="#096F63" BorderBrush="#096F63" FontWeight="SemiBold"/>
+    </Grid>
+  </StackPanel>
+</Window>

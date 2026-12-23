@@ -1,0 +1,10 @@
+Google TranslateGemma 4B IT · 本机文字翻译
+来源 https://ollama.com/library/translategemma:4b
+原始模型 https://huggingface.co/google/translategemma-4b-it
+原始 Ollama Q4_K_M 文件 SHA-256 bdbf939b402e2f88fbe3e918beb777813009335756b4c17be7fe008dfe4815d4
+本机版本从上述文件提取文本模型，保留原有量化张量和分词分数，并补充 llama.cpp 所需的 Gemma 3 元数据。图中文字使用已经安装的 RapidOCR 单独识别。
+文本模型 SHA-256 03e3faa24508d2df5345ebd88c3e7525dfd92762febc3217571de40d642c809c
+使用 Google Gemma 的条款见 Gemma-Terms.txt。
+Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms.
+推理程序 llama.cpp b13630（Vulkan，Windows x64）
+https://github.com/ggml-org/llama.cpp/releases/tag/b13630
